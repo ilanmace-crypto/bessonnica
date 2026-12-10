@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню - BESSONNICA BAR</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html">BESSONNICA BAR</a></h1>
+                </div>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">ГЛАВНАЯ</a></li>
+                        <li><a href="menu.html" class="active">МЕНЮ</a></li>
+                        <li><a href="drinks.html">НАПИТКИ</a></li>
+                        <li><a href="promotions.html">АКЦИИ</a></li>
+                        <li><a href="about.html">ЭТО МЫ</a></li>
+                        <li><a href="contacts.html">КОНТАКТЫ</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-info">
+                    <button class="book-btn" id="cartButton" onclick="openCart()">🛒 КОРЗИНА (<span id="cartCount">0</span>)</button>
+                    <button class="book-btn" onclick="openChat()">ЗАБРОНИРОВАТЬ</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="menu-section">
+            <div class="container">
+                <h2 class="section-title">МЕНЮ</h2>
+                <p class="menu-subtitle">Наши вкусные блюда</p>
+                <p id="menuLockNotice"></p>
+                
+                <div class="menu-accordion" id="staticMenu">
+                    <!-- Холодные закуски -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(0)">
+                            <h3>Холодные закуски</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/vegetable-plate.jpg" alt="Овощное плато">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Овощное плато</h4>
+                                        <p class="description">свежий огурец, болгарский перец, томат, соус</p>
+                                        <span class="weight">200г</span>
+                                        <span class="price">13 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Овощное плато', 13, '200г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/meat-platter.jpg" alt="Мясная нарезка">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Мясная нарезка с горчичным соусом и хлебом</h4>
+                                        <p class="description">говядина, буженина, куриное филе, горчичный соус, темный хлеб</p>
+                                        <span class="weight">300г</span>
+                                        <span class="price">17 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Мясная нарезка с горчичным соусом и хлебом', 17, '300г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/cheese-plate.jpg" alt="Сырное плато">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Сырное плато с маринованными оливками</h4>
+                                        <p class="description">маринованная фета, сыр камамбер, сыр пармезан, сыр с голубой плесенью, маринованные оливки, мед</p>
+                                        <span class="weight">210г</span>
+                                        <span class="price">19 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Сырное плато с маринованными оливками', 19, '210г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/beef-tartare.jpg" alt="Тар-тар">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Тар-тар из говядины с каперсами и сыром пармезан</h4>
+                                        <p class="description">вырезка из говядины, маринованный огурец, красный лук, каперсы, американская горчица, соус Ворчестер, оливковое масло, желток, соус сладкий чили, сыр пармезан, чабатта, зелень</p>
+                                        <span class="weight">240г</span>
+                                        <span class="price">23 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Тар-тар из говядины с каперсами и сыром пармезан', 23, '240г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Салаты -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(1)">
+                            <h3>Салаты</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/vegetable-salad.jpg" alt="Овощной салат">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Овощной салат с оливковой заправкой</h4>
+                                        <p class="description">свежий огурец, свежие томаты, маринованный лук, болгарский перец, бальзамическая заправка</p>
+                                        <span class="weight">230г</span>
+                                        <span class="price">17 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Овощной салат с оливковой заправкой', 17, '230г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/smoked-beef-salad.jpg" alt="Салат с копчёной говядиной">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>С копчёной говядиной и ореховой заправкой</h4>
+                                        <p class="description">копчёная говядина, айсберг, черри, копчёный перец, сыр пармезан, ореховая заправка</p>
+                                        <span class="weight">240г</span>
+                                        <span class="price">23 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('С копчёной говядиной и ореховой заправкой', 23, '240г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/chicken-strips-salad.jpg" alt="Салат с куриными стрипсами">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>С куриными стрипсами и чипсами из бекона под соусом цезарь</h4>
+                                        <p class="description">айсберг, куриные стрипсы, черри, сыр пармезан, соус цезарь, чипсы из бекона</p>
+                                        <span class="weight">230г</span>
+                                        <span class="price">17 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('С куриными стрипсами и чипсами из бекона под соусом цезарь', 17, '230г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/shrimp-caesar.jpg" alt="Салат с креветками">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>С креветками в панировке и соусом цезарь</h4>
+                                        <span class="weight">230г</span>
+                                        <span class="price">19 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('С креветками в панировке и соусом цезарь', 19, '230г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/potato-salad.jpg" alt="Картофельный салат">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Картофельный с рёберным мясом</h4>
+                                        <p class="description">картофельные дольки, рёберное мясо, зелёный горошек, маринованный огурец, мёд-горчичная заправка, зелёный лук, зелень</p>
+                                        <span class="weight">250г</span>
+                                        <span class="price">18 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Картофельный с рёберным мясом', 18, '250г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Горячие блюда -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(2)">
+                            <h3>Горячие блюда</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/pork-neck-steak.jpg" alt="Стейк из свинной шеи">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Стейк из свинной шеи с картофелем айдахо и сырным соусом</h4>
+                                        <p class="description">жареная свиная шея, запечённый картофель с тёплым сырным соусом, маринованные огурцы, маринованный лук</p>
+                                        <span class="weight">400г</span>
+                                        <span class="price">24 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Стейк из свинной шеи с картофелем айдахо и сырным соусом', 24, '400г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/pork-ribs.jpg" alt="Свинные ребра">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Свинные ребра в вишнёвой барбекю глазировке с картофилем фри и сырным соусом</h4>
+                                        <span class="weight">500г</span>
+                                        <span class="price">25 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Свинные ребра в вишнёвой барбекю глазировке с картофилем фри и сырным соусом', 25, '500г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/beef-cheeks.jpg" alt="Говяжьи щёчки">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Томленые говяжьи щёчки с драниками</h4>
+                                        <p class="description">говяжьи щёчки, томлёные 18 часов, демиглас с грибами, подаётся с картофельными драниками и маринованной капустой</p>
+                                        <span class="weight">400г</span>
+                                        <span class="price">25 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Томленые говяжьи щёчки с драниками', 25, '400г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/chicken-medallions.jpg" alt="Медальоны из куриного филе">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Медальоны из куриного филе с картофельным пюре</h4>
+                                        <p class="description">куриное филе в маринаде карри, поливается оливковым соусом с каперсами. Подаётся с картофельным пюре и хрустящим луком</p>
+                                        <span class="weight">380г</span>
+                                        <span class="price">21 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Медальоны из куриного филе с картофельным пюре', 21, '380г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/salmon.jpg" alt="Норвежская сёмга">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Норвежская сёмга в лимонно-укропном сливочном соусе с овощами гриль</h4>
+                                        <span class="weight">330г</span>
+                                        <span class="price">34 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Норвежская сёмга в лимонно-укропном сливочном соусе с овощами гриль', 34, '330г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Паста -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(3)">
+                            <h3>Паста</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/pasta-chicken.jpg" alt="Паста с куриным филе">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Паста с куриным филе и грибами</h4>
+                                        <p class="description">паста феттучини, куриное филе, шампиньоны, сливочный соус, сыр пармезан</p>
+                                        <span class="weight">300г</span>
+                                        <span class="price">22 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Паста с куриным филе и грибами', 22, '300г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/pasta-shrimp.jpg" alt="Паста с креветками">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Паста с креветками в соусе том-ям</h4>
+                                        <p class="description">паста феттучини, аргентинские креветки, шампиньоны, черри, сливки, соус том-ям, сыр пармезан</p>
+                                        <span class="weight">360г</span>
+                                        <span class="price">23 BYN</span>
+                                        <button class="add-to-cart-btn" onclick="addToCart('Паста с креветками в соусе том-ям', 23, '360г')">Добавить в корзину</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Горячие закуски -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(4)">
+                            <h3>Горячие закуски</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/hot-wings.jpg" alt="Крылышки">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Крылышки в пикантной панировке в жгучем соусе</h4>
+                                        <span class="price">15 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/chicken-strips.jpg" alt="Куриные стрипсы">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Куриные стрипсы с картошкой фри</h4>
+                                        <span class="price">21 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/cheese-toasts.jpg" alt="Ржаные гренки">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Ржаные гренки под тёплым сырным соусом</h4>
+                                        <span class="price">8 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/crispy-shrimp.jpg" alt="Креветки в панировке">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Креветки в хрустящей панировке с соусом том-ям</h4>
+                                        <span class="price">22 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/onion-rings.jpg" alt="Луковые кольца">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Луковые кольца с соусом тар-тар</h4>
+                                        <span class="price">11 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/beer-plate.jpg" alt="Пивная тарелка">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Пивная тарелка №1</h4>
+                                        <span class="price">35 BYN</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Супы -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(5)">
+                            <h3>Супы</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/solyanka.jpg" alt="Солянка">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Солянка со сметаной и чесночной булочкой</h4>
+                                        <span class="price">9 BYN</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Бургеры -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(6)">
+                            <h3>Бургеры</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/chef-burger.jpg" alt="Шефбургер">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Шефбургер с картошкой фри и соусом</h4>
+                                        <span class="price">24 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/rib-burger.jpg" alt="Бургер с рёберным мясом">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Бургер с рёберным мясом и картошкой фри с соусом</h4>
+                                        <span class="price">22 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/cheese-burger.jpg" alt="Сырный чизбургер">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Сырный чизбургер читос с картошкой фри и сырным соусом</h4>
+                                        <span class="price">25 BYN</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Римские пиццы -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(7)">
+                            <h3>Римские пиццы</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/chicken-parmesan.jpg" alt="Цыплёнок пармиджано">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Цыплёнок пармиджано с луком фри</h4>
+                                        <span class="price">18 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/bavarian-pizza.jpg" alt="Баварская пицца">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Баварская</h4>
+                                        <span class="price">17 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/meat-pizza.jpg" alt="Мясная пицца">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Мясная</h4>
+                                        <span class="price">17 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/rustic-pizza.jpg" alt="Деревенская пицца">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Деревенская</h4>
+                                        <span class="price">18 BYN</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Десерты -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(8)">
+                            <h3>Десерты</h3>
+                            <span class="accordion-icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="menu-items">
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/chocolate-fondant.jpg" alt="Шоколадный фондан">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Шоколадный фондан с вареньем и мороженым</h4>
+                                        <span class="price">12 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/honey-cake.jpg" alt="Медовик">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Медовик</h4>
+                                        <span class="price">10 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/cheesecake.jpg" alt="Чизкейк">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Чизкейк</h4>
+                                        <span class="price">10 BYN</span>
+                                    </div>
+                                </div>
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="images/menu/ice-cream.jpg" alt="Мороженое">
+                                    </div>
+                                    <div class="menu-item-info">
+                                        <h4>Мороженое</h4>
+                                        <span class="weight">120г</span>
+                                        <span class="price">5 BYN</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="dynamicMenu" style="display:none"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Чат-бот для бронирования -->
+    <div class="chatbot-container" id="chatbot" style="display: none;">
+        <div class="chatbot-header">
+            <h3>Бронирование столика</h3>
+            <button class="close-btn" onclick="closeChat()">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message bot-message">
+                <p>Здравствуйте! Добро пожаловать в BESSONNICA BAR. Для бронирования столика, пожалуйста, укажите:</p>
+                <p>1. Ваше имя</p>
+                <p>2. Количество гостей</p>
+                <p>3. Дату и время</p>
+                <p>4. Телефон для связи</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="userInput" placeholder="Введите ваше сообщение..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">Отправить</button>
+        </div>
+    </div>
+
+    <!-- Кнопка чат-бота -->
+    <button class="chatbot-toggle" id="chatToggle" onclick="toggleChat()">💬</button>
+
+    <!-- Модальное окно корзины -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Корзина</h2>
+                <button class="modal-close" onclick="closeCart()">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems">
+                    <p>Корзина пуста</p>
+                </div>
+                <div id="cartTotal" style="margin-top: 20px; font-size: 20px; color: #ff3333; font-weight: bold;"></div>
+                <button class="btn btn-primary" onclick="submitOrder()" style="width: 100%; margin-top: 20px;">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let bookingApproved = false;
+        let bookingId = new URLSearchParams(window.location.search).get('booking_id')
+            || sessionStorage.getItem('bookingId');
+        if (bookingId) {
+            sessionStorage.setItem('bookingId', bookingId);
+        }
+
+        function esc(text) {
+            if (text === null || text === undefined) return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+
+        // Обновляем счётчик корзины при загрузке
+        updateCartCount();
+        loadDynamicMenu();
+        initMenuAccess();
+
+        // Корзина и кнопки «в корзину» видны только при одобренном бронировании
+        function initMenuAccess() {
+            const notice = document.getElementById('menuLockNotice');
+
+            if (!bookingId) {
+                document.body.classList.add('menu-locked');
+                if (notice) {
+                    notice.textContent = 'Чтобы сделать предварительный заказ, сначала забронируйте столик (кнопка «Забронировать»).';
+                }
+                return;
+            }
+
+            fetch(`/api/bookings/${bookingId}`)
+                .then(response => response.json())
+                .then(booking => {
+                    if (booking.status === 'approved') {
+                        bookingApproved = true;
+                        if (notice) {
+                            notice.textContent = '✅ Бронирование подтверждено — можно добавить блюда в корзину';
+                        }
+                    } else {
+                        document.body.classList.add('menu-locked');
+                        if (notice) {
+                            notice.textContent = booking.status === 'rejected'
+                                ? '❌ Бронирование отклонено. Для заказа свяжитесь с нами по телефону.'
+                                : '⏳ Бронирование на рассмотрении. Корзина откроется после подтверждения.';
+                        }
+                    }
+                })
+                .catch(() => {
+                    document.body.classList.add('menu-locked');
+                    if (notice) {
+                        notice.textContent = '⏳ Статус бронирования неизвестен. Корзина откроется после подтверждения.';
+                    }
+                });
+        }
+
+        // Если в БД есть меню — рендерим его динамически вместо статичной вёрстки
+        let dynamicMenuItems = [];
+
+        function loadDynamicMenu() {
+            fetch('/api/menu')
+                .then(response => response.json())
+                .then(menu => {
+                    if (!Array.isArray(menu) || menu.length === 0) return;
+
+                    dynamicMenuItems = [];
+                    const container = document.getElementById('dynamicMenu');
+                    container.innerHTML = menu.map((category, catIndex) => `
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(${catIndex})">
+                                <h3>${esc(category.name)}</h3>
+                                <span class="accordion-icon">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="menu-items">
+                                    ${category.items.map(item => {
+                                        const idx = dynamicMenuItems.push(item) - 1;
+                                        return `
+                                        <div class="menu-item">
+                                            ${item.image_url ? `<div class="menu-item-image"><img src="${esc(item.image_url)}" alt="${esc(item.name)}" loading="lazy"></div>` : ''}
+                                            <div class="menu-item-info">
+                                                <h4>${esc(item.name)}</h4>
+                                                ${item.description ? `<p class="description">${esc(item.description)}</p>` : ''}
+                                                ${item.weight ? `<span class="weight">${esc(item.weight)}</span>` : ''}
+                                                <span class="price">${item.price} BYN</span>
+                                                <button class="add-to-cart-btn" onclick="addDynamicItem(${idx})">Добавить в корзину</button>
+                                            </div>
+                                        </div>`;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    document.getElementById('staticMenu').style.display = 'none';
+                    container.style.display = 'block';
+                })
+                .catch(error => console.error('Error loading menu:', error));
+        }
+
+        function addDynamicItem(index) {
+            const item = dynamicMenuItems[index];
+            if (item) {
+                addToCart(item.name, parseFloat(item.price), item.weight || '', item.id);
+            }
+        }
+
+        function addToCart(name, price, weight, id) {
+            const existingItem = id
+                ? cart.find(item => item.id === id)
+                : cart.find(item => item.name === name && !item.id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id: id || null, name, price, weight, quantity: 1 });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('Добавлено в корзину!');
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'block';
+            renderCart();
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function renderCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p>Корзина пуста</p>';
+                document.getElementById('cartTotal').textContent = '';
+                return;
+            }
+
+            let html = '<ul style="list-style: none; padding: 0;">';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #333;">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>${item.weight} - ${item.price} BYN</small>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <button onclick="changeQuantity(${index}, -1)" style="padding: 5px 10px;">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQuantity(${index}, 1)" style="padding: 5px 10px;">+</button>
+                            <button onclick="removeFromCart(${index})" style="padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 3px;">×</button>
+                        </div>
+                    </li>
+                `;
+            });
+
+            html += '</ul>';
+            cartItemsDiv.innerHTML = html;
+            document.getElementById('cartTotal').textContent = `Итого: ${total} BYN`;
+        }
+
+        function changeQuantity(index, delta) {
+            cart[index].quantity += delta;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function submitOrder() {
+            if (!bookingId) {
+                alert('Сначала забронируйте столик!');
+                closeCart();
+                return;
+            }
+
+            if (!bookingApproved) {
+                alert('Заказ станет доступен после подтверждения бронирования.');
+                return;
+            }
+
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            fetch('/api/orders', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    booking_id: bookingId,
+                    items: cart,
+                    total_price: total
+                })
+            })
+            .then(response => response.json().then(data => ({ ok: response.ok, data })))
+            .then(({ ok, data }) => {
+                if (!ok) {
+                    alert(data.error || 'Ошибка при отправке заказа');
+                    return;
+                }
+                alert('Заказ успешно отправлен!');
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                closeCart();
+            })
+            .catch(error => {
+                console.error('Error submitting order:', error);
+                alert('Ошибка при отправке заказа');
+            });
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                closeCart();
+            }
+        }
+    </script>
+</body>
+</html>
